@@ -1,0 +1,216 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0a1a0a; /* Warna gelap agar video terlihat bagus */
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+#bgVideo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  filter:
+    hue-rotate(200deg)
+    saturate(0.5)
+    brightness(0.2);
+}
+
+.container {
+  perspective: 1500px;
+}
+
+.book {
+  position: relative;
+  width: 280px;
+  height: 380px;
+  transform-style: preserve-3d;
+}
+
+.leaf {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  transform-origin: left;
+  transition: transform 1.4s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+/* Stacking Order Awal */
+#coverLeaf { z-index: 10; }
+#leaf1 { z-index: 5; }
+.base-page { z-index: 1; position: absolute; inset: 0; }
+
+.page {
+  position: absolute;
+  inset: 0;
+  padding: 25px;
+  box-sizing: border-box;
+  border-radius: 5px 15px 15px 5px;
+  backface-visibility: hidden; /* Sembunyikan sisi belakang saat tidak menghadap depan */
+  background: #d8e5eb;
+  box-shadow: inset -5px 0 10px rgba(0,0,0,0.1);
+}
+
+.page p {
+  font-family: 'Dancing Script', cursive; /* Ini yang bikin tulisan jadi cantik */
+  font-size: 18px;      /* Ukuran standar di Laptop */
+  line-height: 1.6;     /* Jarak antar baris supaya enak dibaca */
+  color: #333;          /* Warna tulisan (hitam abu-abu) */
+  margin: 0;
+}
+
+.front { z-index: 2; }
+
+/* SISI MIRROR (Sisi Belakang) */
+.back {
+  transform: rotateY(180deg);
+  background: #cddde4;
+  z-index: 1;
+}
+
+.mirrored {
+  transform: rotateY(180deg) scaleX(-1); /* Efek tulisan terbalik */
+  opacity: 1;
+}
+
+/* ANIMASI BUKA */
+.open {
+  transform: rotateY(-165deg);
+}
+
+/* KUNCI PERBAIKAN ANDA: 
+   Saat Halaman 1 terbuka, z-index-nya harus lebih tinggi dari Cover 
+   agar ia menutupi cover di sebelah kiri */
+#leaf1.open {
+  z-index: 11; 
+}
+
+/* Dekorasi Cover */
+.cover { background: #87c8e4; }
+.cover-back { background: #87c8e4; }
+.title { text-align: center; }
+.roarr { color: #ff66cc; font-size: 24px; display: block; font-family: 'Quicksand', sans-serif; }
+.happy { color: #ffaa00; font-size: 24px; display: block; font-family: 'Quicksand', sans-serif; }
+
+/* SEMUA GAMBAR KUCING */
+.cat {
+  position: absolute;
+  width: 100px;
+}
+
+/* KUCING KIRI BAWAH */
+.cat.small {
+  bottom: 20px;
+  left: 20px;
+}
+
+/* KUCING KANAN ATAS (TERBANG) */
+.cat.fly {
+  top: 80px;
+  right: 30px;
+}
+
+/* KUCING KANAN BAWAH */
+.cat.big {
+  bottom: 40px;
+  right: 15px;
+  width: 90px;
+}
+
+/* KUCING KIRI ATAS / TENGAH */
+.cat.up {
+  top: 130px;
+  left: 20px;
+}
+
+.btn-video {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 18px;
+  background-color: #ff66cc;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+  z-index: 100; /* Supaya selalu di atas teks */
+}
+
+.btn-video:hover {
+  transform: scale(1.1);
+  background-color: #ff44aa;
+}
+.btn-video:active {
+  transform: scale(0.9);
+}
+@media screen and (max-width: 600px) {
+  .book {
+    width: 250px !important; /* Ukuran buku lebih kecil agar tidak meluber */
+    height: 350px !important;
+  }
+
+  /* Perbaikan susunan teks di COVER agar tidak acak-acakan */
+  .roarr, .happy {
+    font-size: 20px !important; 
+    display: block !important;
+    text-align: center !important;
+  }
+  
+  .title {
+    margin-top: 10px !important;
+  }
+  .page p {
+    font-family: 'Dancing Script', cursive ;
+    font-size: 16px !important; 
+    line-height: 1.4 !important;
+    padding: 12px !important;
+    word-wrap: break-word !important;
+  }
+
+  .cat {
+    width: 120px !important;
+  }
+.cat.small {
+    bottom: 30px !important;
+    left: 30px !important;
+  }
+
+  .cat.fly {
+    top: 70px !important;
+    right: 20px !important;
+  }
+  .cat.big {
+    bottom: 35px !important;
+    right: 10px !important;
+    width: 100px !important;
+  }
+  .cat.up {
+    top: 105px !important;
+    left: 5px !important;
+  }
+
+  .btn-video {
+    padding: 6px 12px !important;
+    font-size: 10px !important;
+    bottom: 10px !important;
+    right: 10px !important;
+  }
+}

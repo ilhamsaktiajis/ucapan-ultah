@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Buku Ucapan Digital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="buku.css">
+</head>
+<body>
+
+<video id="bgVideo" autoplay muted loop playsinline>
+  <source src="video/bg-video.mp4" type="video/mp4">
+</video>
+
+<div class="container">
+  <div class="book" onclick="openBook()">
+
+    <div id="leaf1" class="leaf">
+      <div class="page front page1">
+        <p>
+          Selamat ulang tahun, Sayang!<br>
+          Terima kasih sudah selalu sabar dengerin aku
+          dan tetap sayang meski aku sering bikin kesal.<br><br>
+          Semoga di usia baru ini kamu makin bahagia,
+          sehat, dan jangan pernah bosan
+          jadi pengkritik setiaku, okaii!
+        </p>
+      </div>
+      <div class="page back mirrored">
+        <p>
+          Selamat ulang tahun, Sayang!<br>
+          Terima kasih sudah selalu sabar dengerin aku
+          dan tetap sayang meski aku sering bikin kesal.<br><br>
+          Semoga di usia baru ini kamu makin bahagia,
+          sehat, dan jangan pernah bosan
+          jadi pengkritik setiaku, okaii!
+        </p>
+      </div>
+    </div>
+
+    <div id="coverLeaf" class="leaf">
+      <div class="page front cover">
+        <div class="title">
+          <span class="roarr">HAPPY BIRTHDAY</span>
+          <span class="happy">Hafpy sayang</span>
+        </div>
+        <img class="cat small" src="img/kucing1.png">
+        <img class="cat fly"   src="img/kucing2.png">
+        <img class="cat big"   src="img/kucing3.png">
+        <img class="cat up"    src="img/kucing4.png">
+      </div>
+      <div class="page back mirrored cover-back">
+        <div class="title">
+          <span class="roarr">HAPPY BIRTHDAY</span>
+          <span class="happy">Pep Sayang</span>
+        </div>
+        <img class="cat small" src="img/kucing1.png">
+        <img class="cat fly"   src="img/kucing2.png">
+        <img class="cat big"   src="img/kucing3.png">
+        <img class="cat up"    src="img/kucing4.png">
+      </div>
+    </div>
+
+    <div class="page page2 base-page">
+      <p>
+        Maaf ya kalau kadonya<br>
+        nggak sesuai ekspektasi kamu<br>
+        Aku mau bilang kalau kado<br>
+        yang paling indah itu sebenarnya<br>
+        sudah kamu miliki<br>
+        yaitu kehadiranku di sampingmu<br>
+        awokawokawokawok<br>
+        LOVE YOU SO MUCH!<br><br>
+        Ttd<br>
+        pamuda tersesat
+      </p>
+      <button class="btn-video" onclick="pindahKeVideo(event)">
+    Mau lihat?
+  </button>
+</div>
+
+<script>
+let step = 0;
+
+function openBook() {
+  // Menyesuaikan ID dengan yang ada di elemen HTML kamu
+  const cover = document.getElementById("coverLeaf");
+  const leaf1 = document.getElementById("leaf1");
+
+  step++;
+
+  if (step === 1) {
+    // Menggunakan class "open" sesuai yang ada di CSS kamu
+    cover.classList.add("open");
+  } 
+  else if (step === 2) {
+    leaf1.classList.add("open");
+  } 
+  else {
+    cover.classList.remove("open");
+    leaf1.classList.remove("open");
+    step = 0;
+  }
+}
+
+function pindahKeVideo(event) {
+  event.stopPropagation(); 
+  window.location.href = "video.html"; 
+}
+</script>
+</body>
+</html>

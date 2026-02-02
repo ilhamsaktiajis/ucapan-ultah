@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Ulang Tahun</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+/* VIDEO BACKGROUND GLOBAL */
+#bgVideo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  filter:
+    hue-rotate(200deg)
+    saturate(0.5)
+    brightness(0.2);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 154, 213, 0.55);
+  z-index: -1;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    text-align: center;
+}
+
+.gift {
+    width: 220px;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #ff5e78;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff2f55;
+}
+@media screen and (max-width: 600px) {
+    .gift {
+        width: 180px !important; /* Perkecil kotak kado */
+    }
+    h1 {
+        font-size: 1.2rem !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO BACKGROUND GLOBAL -->
+<video id="bgVideo" autoplay muted loop playsinline>
+  <source src="video/bg-video.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+
+<div class="container">
+    <img class="gift" src="https://cdn-icons-png.flaticon.com/512/4213/4213958.png" alt="Kado">
+    <h1>Ada Sesuatu</h1>
+    <button onclick="window.location.href='birthday-cake.html'">
+        Buka
+    </button>
+</div>
+
+</body>
+</html>

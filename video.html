@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Video Kejutan</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    video {
+      width: 90%;
+      max-width: 800px;
+      border-radius: 10px;
+      box-shadow: 0 0 30px rgba(255, 102, 204, 0.4);
+    }
+@media (max-width: 600px) {
+  video {
+    width: 95% !important; 
+    height: auto !important;
+  }
+}
+  </style>
+</head>
+<body>
+  <video controls autoplay>
+    <source src="video/videoakhir.mp4" type="video/mp4">
+    Browser Anda tidak mendukung video.
+  </video>
+</body>
+</html>
